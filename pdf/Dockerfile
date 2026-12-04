@@ -24,7 +24,7 @@ RUN apk upgrade --no-cache \
     pdfgrep=2.2.0-r1 \
     pipx=1.8.0-r0 \
     poppler-utils=25.12.0-r0 \
-    py3-pip=25.1.1-r1 \
+    py3-pip=25.1.1-r2 \
     python3=3.12.16-r0 \
     qpdf=12.2.0-r0 \
     && apk cache --no-cache clean \
