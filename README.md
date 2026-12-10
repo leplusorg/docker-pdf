@@ -3,11 +3,11 @@
 Multi-platform Docker container with utilities to process PDF files (`pdftk`, `ghostscript`, `ocrmypdf`, `pdfgrep`, `qpdf`...).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](pdf/Dockerfile)
-[![Docker Build](https://github.com/leplusorg/docker-pdf/workflows/Docker/badge.svg)](https://github.com/leplusorg/docker-pdf/actions?query=workflow:"Docker")
+[![Docker Build](https://github.com/leplusorg/docker-pdf/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-pdf/actions?query=workflow:"Docker"+branch:main)
 [![Docker Stars](https://img.shields.io/docker/stars/leplusorg/pdf)](https://hub.docker.com/r/leplusorg/pdf)
 [![Docker Pulls](https://img.shields.io/docker/pulls/leplusorg/pdf)](https://hub.docker.com/r/leplusorg/pdf)
 [![Docker Version](https://img.shields.io/github/v/release/leplusorg/docker-pdf?sort=semver)](https://hub.docker.com/r/leplusorg/pdf)
-[![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/10072/badge)](https://bestpractices.coreinfrastructure.org/projects/10072)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/10072/badge)](https://www.bestpractices.dev/projects/10072)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/leplusorg/docker-pdf/badge)](https://securityscorecards.dev/viewer/?uri=github.com/leplusorg/docker-pdf)
 
 ## Example not using the filesystem
