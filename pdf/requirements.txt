@@ -1,1 +1,1 @@
-ocrmypdf==17.14.2
+ocrmypdf==17.15.1
