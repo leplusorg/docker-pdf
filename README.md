@@ -5,6 +5,7 @@ Multi-platform Docker image and GitHub Action with utilities to process PDF file
 Use it as a [GitHub Action](#use-as-a-github-action) or as a [Docker image](https://hub.docker.com/r/leplusorg/pdf).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](pdf/Dockerfile)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub-Marketplace-blue)](https://github.com/marketplace/actions/pdf-processing-tools)
 [![Docker Build](https://github.com/leplusorg/docker-pdf/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-pdf/actions?query=workflow:"Docker"+branch:main)
 [![Action Test](https://github.com/leplusorg/docker-pdf/actions/workflows/action-test.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-pdf/actions?query=workflow:"Action%20Test"+branch:main)
 [![Docker Stars](https://img.shields.io/docker/stars/leplusorg/pdf)](https://hub.docker.com/r/leplusorg/pdf)
@@ -81,7 +82,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Merge PDF files
-        uses: leplusorg/docker-pdf@v3.23.0
+        uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
         with:
           args: pdftk input1.pdf input2.pdf cat output output.pdf
 ```
@@ -102,7 +103,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Merge PDF files
-  uses: leplusorg/docker-pdf@v3.23.0
+  uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
   with:
     network: default
     args: pdftk input1.pdf input2.pdf cat output output.pdf
@@ -130,10 +131,11 @@ The action runs the `leplusorg/pdf` image matching the release you pin it to:
 reads the version from its own code (the base image version in
 [`pdf/Dockerfile`](pdf/Dockerfile), which is also what names each release), so
 pinning to the release's full commit SHA works the same way and is the safest
-option, since a SHA cannot be moved like a tag can:
+option, since a SHA cannot be moved like a tag can. That is the form the
+examples above use:
 
 ```yaml
-- uses: leplusorg/docker-pdf@<full commit SHA of the release> # v3.23.0
+- uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
