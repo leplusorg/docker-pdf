@@ -82,7 +82,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Merge PDF files
-        uses: leplusorg/docker-pdf@v3.23.0
+        uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
         with:
           args: pdftk input1.pdf input2.pdf cat output output.pdf
 ```
@@ -103,7 +103,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Merge PDF files
-  uses: leplusorg/docker-pdf@v3.23.0
+  uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
   with:
     network: default
     args: pdftk input1.pdf input2.pdf cat output output.pdf
@@ -131,10 +131,11 @@ The action runs the `leplusorg/pdf` image matching the release you pin it to:
 reads the version from its own code (the base image version in
 [`pdf/Dockerfile`](pdf/Dockerfile), which is also what names each release), so
 pinning to the release's full commit SHA works the same way and is the safest
-option, since a SHA cannot be moved like a tag can:
+option, since a SHA cannot be moved like a tag can. That is the form the
+examples above use:
 
 ```yaml
-- uses: leplusorg/docker-pdf@<full commit SHA of the release> # v3.23.0
+- uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
