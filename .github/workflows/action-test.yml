@@ -45,3 +45,36 @@ jobs:
         with:
           # With "--network none" the routing table is empty (header only).
           args: test "$(wc -l < /proc/net/route)" -eq 1
+
+  published-action-test:
+    name: Test the published GitHub Action
+    runs-on: ubuntu-latest
+    permissions:
+      # Required to clone the repo so the action has files to work on.
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Create a sample input file
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          printf '%%!PS\n/Helvetica findfont 12 scalefont setfont 72 720 moveto (Hello World) show showpage\n' > input.ps
+      - name: Run a command with the published action
+        uses: leplusorg/docker-pdf@v3.23.0
+        with:
+          args: ps2pdf input.ps output.pdf
+      - name: Check that the output was produced
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          head -c 4 output.pdf | grep -q '%PDF'
+      - name: Check that the container has no network by default
+        uses: leplusorg/docker-pdf@v3.23.0
+        with:
+          # With "--network none" the routing table is empty (header only).
+          args: test "$(wc -l < /proc/net/route)" -eq 1
