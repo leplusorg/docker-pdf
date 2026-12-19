@@ -1,6 +1,8 @@
 # PDF
 
-Multi-platform Docker container with utilities to process PDF files (`pdftk`, `ghostscript`, `ocrmypdf`, `pdfgrep`, `qpdf`...).
+Multi-platform Docker image and GitHub Action with utilities to process PDF files, including OCR (`pdftk`, `ghostscript`, `ocrmypdf`, `pdfgrep`, `qpdf`, `poppler`, `libreoffice`...).
+
+Use it as a [GitHub Action](#use-as-a-github-action) or as a [Docker image](https://hub.docker.com/r/leplusorg/pdf).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](pdf/Dockerfile)
 [![Docker Build](https://github.com/leplusorg/docker-pdf/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-pdf/actions?query=workflow:"Docker"+branch:main)
