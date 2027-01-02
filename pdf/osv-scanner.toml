@@ -1,0 +1,15 @@
+# Vulnerabilities osv-scanner should not report in requirements.txt.
+# osv-scanner reads this file because it sits next to requirements.txt. Every
+# entry expires, so it has to be looked at again instead of being silently
+# ignored forever.
+
+[[IgnoredVulns]]
+# Pillow ImageMath integer division or modulo by zero triggers a hardware
+# exception that crashes the process (CVE-2026-137940). There is no fixed
+# release yet: 13.0.0 is both affected and the latest. Pillow comes from
+# ocrmypdf, and neither ocrmypdf nor the other Pillow users it pulls in
+# (pikepdf, img2pdf, fpdf2) call ImageMath. Remove this entry once Pillow
+# publishes a fixed release.
+id = "GHSA-rr9w-vmjp-9cg9"
+effectiveUntil = 2027-04-01T00:00:00Z
+reason = "No fixed Pillow release yet; ocrmypdf and its dependencies never call ImageMath."
