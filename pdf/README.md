@@ -18,6 +18,9 @@ Build context for the `leplusorg/pdf` container image. See the
   `PDFTK_VERSION` and `PDFTK_SHA256`) since no Dependabot-supported manifest
   can express them; the weekly `PDFTK Check Versions` workflow reports new
   releases instead.
+- `osv-scanner.toml` — the vulnerabilities in the dependencies of
+  `requirements.txt` that osv-scanner should not report, each with its reason
+  and an expiry date.
 
 ## Manifests
 
