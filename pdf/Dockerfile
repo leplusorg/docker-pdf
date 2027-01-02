@@ -35,10 +35,14 @@ COPY pipx /tmp/pipx
 # Each pipx/*/requirements.txt is a pip-compile lock, with hashes, of the
 # requirements.in next to it. Install the pip of pipx's shared venv, then each
 # app in its own venv. --require-hashes fails the build if a package is missing
-# from the lock. The shared venv is created first because pipx passes
-# --pip-args to its creation too, and pip is only in the _shared lock.
+# from the lock. The shared venv is created by hand, as pipx would, because
+# pipx upgrades its pip with an unpinned "pip >= 23.1", which the old pip
+# bundled with Python 3.12 rejects under --require-hashes even with a
+# constraint. Once the venv has the locked pip, pipx leaves it alone.
 RUN pipx ensurepath --global \
-    && pipx upgrade-shared --global --pip-args="--no-cache-dir --require-hashes --constraint=/tmp/pipx/_shared/requirements.txt" \
+    && shared="$(pipx environment --global --value PIPX_SHARED_LIBS)" \
+    && python3 -m venv --clear "${shared}" \
+    && "${shared}/bin/python" -m pip install --no-cache-dir --require-hashes --requirement=/tmp/pipx/_shared/requirements.txt \
     && for app in /tmp/pipx/[!_]*/; do \
         pipx install --global --pip-args="--no-cache-dir --require-hashes --constraint=${app}requirements.txt" "$(sed -e 's/#.*//' -e '/^[[:space:]]*$/d' "${app}requirements.in")" || exit 1; \
     done \
