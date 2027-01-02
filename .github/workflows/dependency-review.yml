@@ -30,4 +30,31 @@ jobs:
             CC0-1.0,
             MIT,
             MIT-0
+          # Dependencies of the pipx apps whose license is not in
+          # allow-licenses, accepted after review: they are installed
+          # unmodified as separate tools in the image. The purls have no
+          # version, so updates pass the check, while a new dependency with
+          # such a license still fails it.
+          # - fpdf2: LGPL-3.0-only, shipped unmodified.
+          # - img2pdf: LGPL-3.0-or-later, shipped unmodified.
+          # - ocrmypdf: MPL-2.0, the tool itself, shipped unmodified.
+          # - pikepdf: MPL-2.0, shipped unmodified.
+          # - pillow: MIT-CMU, permissive.
+          # - pypdfium2: BSD-3-Clause and Apache-2.0, with the licenses of
+          #   the PDFium dependencies it bundles.
+          # - typing-extensions: PSF-2.0, permissive.
+          allow-dependencies-licenses: >-
+            pkg:pypi/fpdf2,
+            pkg:pypi/img2pdf,
+            pkg:pypi/ocrmypdf,
+            pkg:pypi/pikepdf,
+            pkg:pypi/pillow,
+            pkg:pypi/pypdfium2,
+            pkg:pypi/typing-extensions
           comment-summary-in-pr: always
+          # Accepted vulnerabilities in ocrmypdf's lock, with no fixed release.
+          # The reasons and expiry dates are in
+          # pdf/pipx/ocrmypdf/osv-scanner.toml and the CVE is in
+          # .trivyignore: remove them from all three places.
+          allow-ghsas: >-
+            GHSA-rr9w-vmjp-9cg9

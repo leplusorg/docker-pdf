@@ -30,15 +30,23 @@ RUN apk upgrade --no-cache \
     && apk cache --no-cache clean \
     && rm -rf /var/cache/apk/*
 
-COPY requirements.txt /tmp/requirements.txt
+COPY pipx /tmp/pipx
 
-# Install each app from requirements.txt in its own venv, using the lines
-# marked "constraint" as pip constraints to pin some of their dependencies.
+# Each pipx/*/requirements.txt is a pip-compile lock, with hashes, of the
+# requirements.in next to it. Install the pip of pipx's shared venv, then each
+# app in its own venv. --require-hashes fails the build if a package is missing
+# from the lock. The shared venv is created by hand, as pipx would, because
+# pipx upgrades its pip with an unpinned "pip >= 23.1", which the old pip
+# bundled with Python 3.12 rejects under --require-hashes even with a
+# constraint. Once the venv has the locked pip, pipx leaves it alone.
 RUN pipx ensurepath --global \
-    && sed -n -e 's/#[[:space:]]*constraint[[:space:]]*$//p' /tmp/requirements.txt > /tmp/constraints.txt \
-    && sed -e '/#[[:space:]]*constraint[[:space:]]*$/d' -e 's/#.*//' /tmp/requirements.txt \
-    | xargs -n 1 pipx install --global --pip-args=--constraint=/tmp/constraints.txt \
-    && rm -f /tmp/requirements.txt /tmp/constraints.txt
+    && shared="$(pipx environment --global --value PIPX_SHARED_LIBS)" \
+    && python3 -m venv --clear "${shared}" \
+    && "${shared}/bin/python" -m pip install --no-cache-dir --require-hashes --requirement=/tmp/pipx/_shared/requirements.txt \
+    && for app in /tmp/pipx/[!_]*/; do \
+        pipx install --global --pip-args="--no-cache-dir --require-hashes --constraint=${app}requirements.txt" "$(sed -e 's/#.*//' -e '/^[[:space:]]*$/d' "${app}requirements.in")" || exit 1; \
+    done \
+    && rm -rf /tmp/pipx
 
 # pdftk-java is neither packaged by Alpine nor published to a repository that
 # Dependabot can track, so its version and checksum are pinned here and the

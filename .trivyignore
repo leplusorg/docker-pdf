@@ -1,0 +1,7 @@
+# Vulnerabilities Trivy (run by super-linter) should not report, each with an
+# expiry date. The same vulnerabilities are in
+# pdf/pipx/ocrmypdf/osv-scanner.toml, with the reasons, and in allow-ghsas in
+# .github/workflows/dependency-review.yml: remove them from all three places.
+
+# Pillow ImageMath division by zero, no fixed release yet (GHSA-rr9w-vmjp-9cg9).
+CVE-2026-137940 exp:2027-04-01

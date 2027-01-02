@@ -9,8 +9,10 @@ updates:
       default-days: 7
     commit-message:
       prefix: build(deps)
+  # One pip-compile lock per pipx app, so each app keeps its own dependencies.
   - package-ecosystem: "pip"
-    directory: "/pdf"
+    directories:
+      - "/pdf/pipx/*"
     schedule:
       interval: "daily"
     cooldown:

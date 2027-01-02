@@ -1,7 +1,9 @@
-# Vulnerabilities osv-scanner should not report in requirements.txt.
-# osv-scanner reads this file because it sits next to requirements.txt. Every
-# entry expires, so it has to be looked at again instead of being silently
-# ignored forever.
+# Vulnerabilities osv-scanner should not report in ocrmypdf's lock. osv-scanner
+# reads this file because it sits next to requirements.txt. Every entry
+# expires, so it has to be looked at again instead of being silently ignored
+# forever. The same GHSAs are in allow-ghsas in
+# .github/workflows/dependency-review.yml and in .trivyignore: remove them
+# from all three places.
 
 [[IgnoredVulns]]
 # Pillow ImageMath integer division or modulo by zero triggers a hardware
