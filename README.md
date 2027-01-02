@@ -82,7 +82,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Merge PDF files
-        uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
+        uses: leplusorg/docker-pdf@49d3c2cc015ffa40a185225afddb5b73508dfd8b # v2027.1.0
         with:
           args: pdftk input1.pdf input2.pdf cat output output.pdf
 ```
@@ -103,7 +103,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Merge PDF files
-  uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
+  uses: leplusorg/docker-pdf@49d3c2cc015ffa40a185225afddb5b73508dfd8b # v2027.1.0
   with:
     network: default
     args: pdftk input1.pdf input2.pdf cat output output.pdf
@@ -134,13 +134,13 @@ SHA works the same way and is the safest option, since a SHA cannot be moved
 like a tag can. That is the form the examples above use:
 
 ```yaml
-- uses: leplusorg/docker-pdf@10eb5a56999e7d48bda66665806fe78eb528da22 # v3.23.0
+- uses: leplusorg/docker-pdf@49d3c2cc015ffa40a185225afddb5b73508dfd8b # v2027.1.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
 same value, pinning the action gives you a reproducible tool set without any
 extra configuration, and Dependabot or Renovate can update the pin (using the
-trailing `# v3.23.0` comment) with nothing else to keep in sync.
+trailing `# v2027.1.0` comment) with nothing else to keep in sync.
 
 Versions are calendar versions, `YYYY.M.PATCH`: the image is released every
 month with the package updates merged since the previous release, and the patch
